@@ -4,7 +4,7 @@ services:
   - name: web
     environment_slug: node-js
     github:
-      repo: REPLACE_WITH_GITHUB_OWNER/world-cup-usd-predictor
+      repo: borovetsmaxi-pixel/world-cup-usd-predictor
       branch: main
       deploy_on_push: true
     build_command: npm run build
