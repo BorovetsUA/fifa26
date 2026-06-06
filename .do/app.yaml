@@ -1,0 +1,40 @@
+name: world-cup-usd-predictor
+region: fra
+services:
+  - name: web
+    environment_slug: node-js
+    github:
+      repo: REPLACE_WITH_GITHUB_OWNER/world-cup-usd-predictor
+      branch: main
+      deploy_on_push: true
+    build_command: npm run build
+    run_command: npm run start
+    http_port: 3000
+    instance_count: 1
+    instance_size_slug: basic-xxs
+    routes:
+      - path: /
+    health_check:
+      http_path: /app
+    envs:
+      - key: NODE_ENV
+        value: production
+        scope: RUN_AND_BUILD_TIME
+      - key: NEXT_PUBLIC_APP_URL
+        value: https://REPLACE_WITH_DIGITALOCEAN_DOMAIN
+        scope: RUN_AND_BUILD_TIME
+      - key: DATABASE_URL
+        value: REPLACE_IN_DIGITALOCEAN_APP_SETTINGS
+        type: SECRET
+        scope: RUN_TIME
+      - key: TELEGRAM_BOT_TOKEN
+        value: REPLACE_IN_DIGITALOCEAN_APP_SETTINGS
+        type: SECRET
+        scope: RUN_TIME
+      - key: TELEGRAM_BOT_USERNAME
+        value: WorldCupPredictorBot
+        scope: RUN_AND_BUILD_TIME
+      - key: ADMIN_SESSION_SECRET
+        value: REPLACE_IN_DIGITALOCEAN_APP_SETTINGS
+        type: SECRET
+        scope: RUN_TIME

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 360" role="img" aria-label="Golden football tournament trophy">
+  <defs>
+    <radialGradient id="stadium" cx="62%" cy="72%" r="76%">
+      <stop offset="0" stop-color="#1c2533"/>
+      <stop offset=".46" stop-color="#0c1420"/>
+      <stop offset="1" stop-color="#050912"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="184" x2="348" y1="36" y2="286">
+      <stop offset="0" stop-color="#fff4b6"/>
+      <stop offset=".25" stop-color="#ffd257"/>
+      <stop offset=".56" stop-color="#db931f"/>
+      <stop offset=".82" stop-color="#925814"/>
+      <stop offset="1" stop-color="#fff0a6"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" x2="1">
+      <stop offset="0" stop-color="#253fff" stop-opacity=".1"/>
+      <stop offset=".5" stop-color="#7b43ff" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#26b7ff" stop-opacity=".04"/>
+    </linearGradient>
+    <filter id="goldGlow" x="-70%" y="-70%" width="240%" height="240%">
+      <feGaussianBlur stdDeviation="16" result="blur"/>
+      <feColorMatrix in="blur" values="1 0 0 0 1  0 1 0 0 .65  0 0 1 0 .08  0 0 0 .75 0"/>
+      <feMerge>
+        <feMergeNode/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <rect width="620" height="360" rx="28" fill="url(#stadium)"/>
+  <path d="M0 240c94-41 181-55 285-42 118 15 205 4 335-40v202H0Z" fill="#07111c"/>
+  <path d="M0 281c138-33 264-33 383-15 80 12 154 5 237-24" fill="none" stroke="#ffd45a" stroke-opacity=".16" stroke-width="2"/>
+  <path d="M42 94c142-38 332-36 536 0" fill="none" stroke="#fff" stroke-opacity=".07" stroke-width="6"/>
+  <path d="M50 117c161-35 326-34 520 0" fill="none" stroke="#fff" stroke-opacity=".05" stroke-width="5"/>
+  <rect x="282" y="30" width="308" height="210" rx="24" fill="url(#blue)"/>
+  <g filter="url(#goldGlow)">
+    <path d="M142 48h170v35c0 64-33 112-78 125v43h57v31H163v-31h57v-43c-46-13-78-61-78-125V48Z" fill="url(#gold)"/>
+    <path d="M128 70H76c2 57 30 96 75 105M326 70h52c-2 57-30 96-75 105" fill="none" stroke="#e9a52b" stroke-width="22" stroke-linecap="round"/>
+    <ellipse cx="227" cy="293" rx="93" ry="17" fill="#0b0e15"/>
+    <path d="M166 283h122" stroke="#ffd86b" stroke-width="10" stroke-linecap="round"/>
+    <path d="M183 48c4 58 21 100 51 160M263 50c-6 64-22 110-46 159" stroke="#fff7bc" stroke-opacity=".28" stroke-width="5"/>
+  </g>
+  <text x="365" y="135" fill="#ffe08a" font-family="Arial, sans-serif" font-size="58" font-weight="800">$50,000</text>
+  <text x="370" y="172" fill="#d8e1f2" font-family="Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="2">USD PRIZE POOL</text>
+  <circle cx="515" cy="218" r="3" fill="#ffd45a"/>
+  <circle cx="541" cy="210" r="2" fill="#7aa7ff"/>
+  <circle cx="489" cy="237" r="2" fill="#7b43ff"/>
+</svg>

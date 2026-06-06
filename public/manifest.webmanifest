@@ -1,0 +1,16 @@
+{
+  "name": "World Cup USD Predictor",
+  "short_name": "WC Predictor",
+  "start_url": "/app",
+  "display": "standalone",
+  "background_color": "#050912",
+  "theme_color": "#050912",
+  "icons": [
+    {
+      "src": "/assets/app-icon-gpt.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

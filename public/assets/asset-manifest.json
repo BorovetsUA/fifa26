@@ -1,0 +1,14 @@
+{
+  "gptGenerated": {
+    "appIcon": "/assets/app-icon-gpt.png",
+    "homeHero": "/assets/trophy-hero-gpt.png",
+    "playoffOrb": "/assets/neon-football-gpt.png",
+    "stadiumStrip": "/assets/stadium-strip-gpt.png",
+    "avatarPack": "/assets/avatar-pack-gpt.png"
+  },
+  "fallbackSvg": {
+    "stadiumStrip": "/assets/stadium-strip.svg",
+    "avatarSprite": "/assets/avatar-sprite.svg"
+  },
+  "pendingGptGeneration": []
+}

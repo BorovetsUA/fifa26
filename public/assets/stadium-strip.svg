@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 260" preserveAspectRatio="none" role="img" aria-label="Dark stadium background">
+  <defs>
+    <linearGradient id="sky" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#091422"/>
+      <stop offset=".55" stop-color="#050912"/>
+      <stop offset="1" stop-color="#08110b"/>
+    </linearGradient>
+    <radialGradient id="light" cx="50%" cy="0" r="70%">
+      <stop offset="0" stop-color="#286dff" stop-opacity=".28"/>
+      <stop offset=".5" stop-color="#7c43ff" stop-opacity=".1"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="960" height="260" fill="url(#sky)"/>
+  <rect width="960" height="260" fill="url(#light)"/>
+  <path d="M0 158c168-34 313-49 480-49s312 15 480 49v102H0Z" fill="#071018"/>
+  <path d="M0 190c205-43 346-53 480-53s275 10 480 53" fill="none" stroke="#a7b9ff" stroke-opacity=".13" stroke-width="5"/>
+  <path d="M0 218c205-30 346-37 480-37s275 7 480 37" fill="none" stroke="#ffd05d" stroke-opacity=".15" stroke-width="3"/>
+  <g fill="#fff" opacity=".16">
+    <circle cx="94" cy="88" r="2"/><circle cx="152" cy="70" r="2"/><circle cx="205" cy="92" r="1.5"/>
+    <circle cx="718" cy="78" r="2"/><circle cx="782" cy="102" r="1.5"/><circle cx="846" cy="73" r="2"/>
+  </g>
+</svg>

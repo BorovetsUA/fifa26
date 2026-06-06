@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 320" role="img" aria-label="Neon football playoff orb">
+  <defs>
+    <radialGradient id="ball" cx="40%" cy="32%" r="66%">
+      <stop offset="0" stop-color="#fff8cf"/>
+      <stop offset=".22" stop-color="#ffb85a"/>
+      <stop offset=".48" stop-color="#654cff"/>
+      <stop offset=".74" stop-color="#152244"/>
+      <stop offset="1" stop-color="#060911"/>
+    </radialGradient>
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="13" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <rect width="420" height="320" fill="none"/>
+  <g stroke="#9b43ff" stroke-width="3" stroke-opacity=".72" fill="none">
+    <path d="M42 95h58v24H42M42 147h58v24H42M42 199h58v24H42"/>
+    <path d="M100 107h52M100 159h52M100 211h52M152 159h48"/>
+    <path d="M378 95h-58v24h58M378 147h-58v24h58M378 199h-58v24h58"/>
+    <path d="M320 107h-52M320 159h-52M320 211h-52M268 159h-48"/>
+  </g>
+  <g filter="url(#glow)">
+    <circle cx="210" cy="160" r="83" fill="url(#ball)" stroke="#84b5ff" stroke-width="3"/>
+    <path d="m210 93 43 31-16 51h-54l-16-51 43-31Z" fill="#0b1120" fill-opacity=".72" stroke="#f1e6ff" stroke-width="3"/>
+    <path d="M183 175 151 207M237 175l32 32M167 124l-42-9M253 124l42-9M210 93V49M210 228v43" stroke="#e8efff" stroke-opacity=".86" stroke-width="4"/>
+    <path d="M151 207c28 25 90 26 118 0M125 115c-20 42-12 75 26 92M295 115c20 42 12 75-26 92M167 124c23-23 63-24 86 0" stroke="#5338ff" stroke-width="5" stroke-linecap="round"/>
+  </g>
+</svg>

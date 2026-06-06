@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 128" role="img" aria-label="Football fan avatar sprite">
+  <defs>
+    <linearGradient id="g1" x1="0" x2="1"><stop stop-color="#ffd05d"/><stop offset="1" stop-color="#31d37a"/></linearGradient>
+    <linearGradient id="g2" x1="0" x2="1"><stop stop-color="#7c43ff"/><stop offset="1" stop-color="#256dff"/></linearGradient>
+    <linearGradient id="g3" x1="0" x2="1"><stop stop-color="#ff7a59"/><stop offset="1" stop-color="#ffd05d"/></linearGradient>
+  </defs>
+  <g font-family="Arial, sans-serif" font-size="30" font-weight="800" text-anchor="middle">
+    <g transform="translate(0 0)"><circle cx="64" cy="64" r="48" fill="url(#g1)"/><circle cx="64" cy="54" r="18" fill="#2d1b12"/><path d="M31 105c7-24 58-24 66 0" fill="#15223a"/><text x="64" y="75" fill="#fff">A</text></g>
+    <g transform="translate(64 0)"><circle cx="64" cy="64" r="48" fill="url(#g2)"/><circle cx="64" cy="54" r="18" fill="#3c2416"/><path d="M31 105c7-24 58-24 66 0" fill="#111927"/><text x="64" y="75" fill="#fff">B</text></g>
+    <g transform="translate(128 0)"><circle cx="64" cy="64" r="48" fill="url(#g3)"/><circle cx="64" cy="54" r="18" fill="#23150d"/><path d="M31 105c7-24 58-24 66 0" fill="#1b2a16"/><text x="64" y="75" fill="#fff">C</text></g>
+    <g transform="translate(192 0)"><circle cx="64" cy="64" r="48" fill="url(#g1)"/><circle cx="64" cy="54" r="18" fill="#4f2d1a"/><path d="M31 105c7-24 58-24 66 0" fill="#1c1630"/><text x="64" y="75" fill="#fff">D</text></g>
+    <g transform="translate(256 0)"><circle cx="64" cy="64" r="48" fill="url(#g2)"/><circle cx="64" cy="54" r="18" fill="#2b170f"/><path d="M31 105c7-24 58-24 66 0" fill="#202916"/><text x="64" y="75" fill="#fff">E</text></g>
+    <g transform="translate(320 0)"><circle cx="64" cy="64" r="48" fill="url(#g3)"/><circle cx="64" cy="54" r="18" fill="#35200f"/><path d="M31 105c7-24 58-24 66 0" fill="#101a32"/><text x="64" y="75" fill="#fff">F</text></g>
+    <g transform="translate(384 0)"><circle cx="64" cy="64" r="48" fill="url(#g1)"/><circle cx="64" cy="54" r="18" fill="#23160f"/><path d="M31 105c7-24 58-24 66 0" fill="#17221d"/><text x="64" y="75" fill="#fff">G</text></g>
+  </g>
+</svg>
