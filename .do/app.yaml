@@ -4,7 +4,7 @@ services:
   - name: web
     environment_slug: node-js
     github:
-      repo: borovetsmaxi-pixel/world-cup-usd-predictor
+      repo: BorovetsUA/fifa26
       branch: main
       deploy_on_push: true
     build_command: npm run build
