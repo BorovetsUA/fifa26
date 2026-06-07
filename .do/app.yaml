@@ -38,3 +38,13 @@ services:
         value: REPLACE_IN_DIGITALOCEAN_APP_SETTINGS
         type: SECRET
         scope: RUN_TIME
+      - key: ADMIN_EMAIL
+        value: admin@example.com
+        scope: RUN_TIME
+      - key: ADMIN_PASSWORD_HASH
+        value: REPLACE_IN_DIGITALOCEAN_APP_SETTINGS
+        type: SECRET
+        scope: RUN_TIME
+      - key: ADMIN_ROLE
+        value: super_admin
+        scope: RUN_TIME

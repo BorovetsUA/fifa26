@@ -1,4 +1,4 @@
-import { adminCookie, createAdminSession } from "@/lib/admin-auth";
+import { adminCookie, createAdminSession, verifyAdminPassword } from "@/lib/admin-auth";
 import { z } from "zod";
 
 const loginSchema = z.object({
@@ -12,19 +12,37 @@ export async function POST(request: Request) {
     return Response.json({ error: "Invalid credentials." }, { status: 400 });
   }
 
-  const demoAdmin = {
-    id: 1,
-    email: "admin@example.com",
-    role: "super_admin"
-  };
+  const isProduction = process.env.NODE_ENV === "production";
+  const adminEmail = process.env.ADMIN_EMAIL ?? "admin@example.com";
+  const adminRole = process.env.ADMIN_ROLE ?? "super_admin";
+  const passwordHash = process.env.ADMIN_PASSWORD_HASH;
+  const devPassword = process.env.ADMIN_PASSWORD ?? "admin12345";
 
-  if (process.env.NODE_ENV === "production" && input.data.email !== demoAdmin.email) {
+  if (isProduction && (!process.env.ADMIN_SESSION_SECRET || !passwordHash || !process.env.ADMIN_EMAIL)) {
+    return Response.json({ error: "Admin auth is not configured." }, { status: 500 });
+  }
+
+  if (input.data.email.toLowerCase() !== adminEmail.toLowerCase()) {
     return Response.json({ error: "Invalid credentials." }, { status: 401 });
   }
 
-  const token = await createAdminSession(demoAdmin);
+  const passwordOk = passwordHash
+    ? await verifyAdminPassword(input.data.password, passwordHash)
+    : !isProduction && input.data.password === devPassword;
+
+  if (!passwordOk) {
+    return Response.json({ error: "Invalid credentials." }, { status: 401 });
+  }
+
+  const admin = {
+    id: 1,
+    email: adminEmail,
+    role: adminRole
+  };
+
+  const token = await createAdminSession(admin);
   return Response.json(
-    { admin: demoAdmin, audit: { action: "admin_login", logged: true } },
+    { admin, audit: { action: "admin_login", logged: true } },
     { headers: { "set-cookie": adminCookie(token) } }
   );
 }

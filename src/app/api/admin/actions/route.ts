@@ -1,4 +1,5 @@
 import { createNotification, enterMatchResult, publishPlayoffBracket, reviewFunCandidate } from "@/lib/store";
+import { requireAdminRequest } from "@/lib/admin-auth";
 import { z } from "zod";
 
 const actionSchema = z.discriminatedUnion("action", [
@@ -46,21 +47,26 @@ const actionSchema = z.discriminatedUnion("action", [
 
 export async function POST(request: Request) {
   try {
+    const admin = await requireAdminRequest(request);
+    if (!admin) {
+      return Response.json({ error: "Admin session required." }, { status: 401 });
+    }
+
     const input = actionSchema.parse(await request.json());
 
     if (input.action === "enter_match_result") {
-      return Response.json(await enterMatchResult(input));
+      return Response.json(await enterMatchResult({ ...input, adminUserId: admin.id }));
     }
 
     if (input.action === "publish_playoff_bracket") {
-      return Response.json(await publishPlayoffBracket(input));
+      return Response.json(await publishPlayoffBracket({ ...input, adminUserId: admin.id }));
     }
 
     if (input.action === "review_fun_candidate" || input.action === "review_usd_candidate") {
-      return Response.json(await reviewFunCandidate(input));
+      return Response.json(await reviewFunCandidate({ ...input, adminUserId: admin.id }));
     }
 
-    return Response.json(await createNotification(input));
+    return Response.json(await createNotification({ ...input, adminUserId: admin.id }));
   } catch (error) {
     return Response.json({ error: error instanceof Error ? error.message : "Invalid admin action" }, { status: 400 });
   }

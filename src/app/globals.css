@@ -472,6 +472,54 @@ a {
   background: rgba(255, 255, 255, 0.035);
 }
 
+.admin-login-shell {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(37, 109, 255, .16), transparent 28rem),
+    #070b12;
+}
+
+.admin-login-card {
+  width: min(100%, 410px);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 22px;
+  background: linear-gradient(180deg, rgba(15, 27, 41, .96), rgba(8, 15, 25, .96));
+  box-shadow: 0 20px 70px rgba(0, 0, 0, .34);
+}
+
+.admin-field {
+  display: grid;
+  gap: 6px;
+  color: var(--soft);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.admin-field input {
+  min-height: 42px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  padding: 0 12px;
+  background: rgba(255, 255, 255, .055);
+  color: var(--text);
+  outline: none;
+}
+
+.admin-field input:focus {
+  border-color: rgba(118, 161, 255, .72);
+  box-shadow: 0 0 0 3px rgba(37, 109, 255, .16);
+}
+
+.admin-error {
+  margin: 0;
+  color: var(--danger);
+  font-size: 13px;
+}
+
 .table {
   width: 100%;
   border-collapse: collapse;

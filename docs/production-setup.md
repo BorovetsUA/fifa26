@@ -31,7 +31,16 @@ DATABASE_URL=postgres://...
 TELEGRAM_BOT_TOKEN=...
 TELEGRAM_BOT_USERNAME=WCPredictor_bot
 ADMIN_SESSION_SECRET=at-least-32-random-characters
+ADMIN_EMAIL=admin@example.com
+ADMIN_PASSWORD_HASH=bcrypt-hash
+ADMIN_ROLE=super_admin
 NEXT_PUBLIC_APP_URL=https://YOUR_DOMAIN
+```
+
+Generate an admin password hash locally:
+
+```bash
+node -e "import('bcryptjs').then(async bcrypt => console.log(await bcrypt.hash('REPLACE_WITH_STRONG_PASSWORD', 12)))"
 ```
 
 ## 3. Database
@@ -53,9 +62,10 @@ npm run seed:sql
 
 Before production:
 
-- Replace the inactive seed admin user in `0002_seed_core.sql`.
+- Set `ADMIN_EMAIL`, `ADMIN_PASSWORD_HASH`, and `ADMIN_SESSION_SECRET`.
+- Replace the inactive seed admin user in `0002_seed_core.sql` if you move admin auth fully into Postgres.
 - Use a real bcrypt password hash.
-- Set `active = TRUE` only for real admin users.
+- Set `active = TRUE` only for real admin users if database-backed admin auth is enabled.
 - Keep role assignment minimal.
 
 ## 5. Telegram Mini App QA

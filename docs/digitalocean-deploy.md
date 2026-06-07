@@ -48,6 +48,9 @@ DATABASE_URL=postgres://...
 TELEGRAM_BOT_TOKEN=...
 TELEGRAM_BOT_USERNAME=WorldCupPredictorBot
 ADMIN_SESSION_SECRET=at-least-32-random-characters
+ADMIN_EMAIL=admin@example.com
+ADMIN_PASSWORD_HASH=bcrypt-hash
+ADMIN_ROLE=super_admin
 NEXT_PUBLIC_APP_URL=https://YOUR_DIGITALOCEAN_APP_DOMAIN
 ```
 
@@ -56,6 +59,13 @@ Use encrypted/secret values for:
 - `DATABASE_URL`
 - `TELEGRAM_BOT_TOKEN`
 - `ADMIN_SESSION_SECRET`
+- `ADMIN_PASSWORD_HASH`
+
+Generate `ADMIN_PASSWORD_HASH` before launch:
+
+```bash
+node -e "import('bcryptjs').then(async bcrypt => console.log(await bcrypt.hash('REPLACE_WITH_STRONG_PASSWORD', 12)))"
+```
 
 ## 4. Postgres
 
@@ -91,8 +101,8 @@ curl "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/getWebhookInfo"
 
 ## 6. Before First Production Launch
 
-- Replace seed admin credentials in `drizzle/0002_seed_core.sql`.
-- Use a real bcrypt hash for the first Super Admin.
+- Set a real `ADMIN_EMAIL` and `ADMIN_PASSWORD_HASH`.
+- Replace seed admin credentials in `drizzle/0002_seed_core.sql` if you switch admin auth to database-backed users.
 - Verify `/app` inside Telegram WebView.
 - Verify `/api/telegram/auth` accepts real Telegram `initData`.
 - Verify USD copy says no bets, no deposits, no wallet, no prediction purchase.

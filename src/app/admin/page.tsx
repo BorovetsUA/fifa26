@@ -1,4 +1,7 @@
+import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
 import { adminStats } from "@/lib/seed";
+import { adminCookieName, readAdminSession } from "@/lib/admin-auth";
 
 const modules = [
   "Dashboard",
@@ -29,12 +32,17 @@ const operations = [
   ["Audit Logs", "Все админ-действия пишутся в журнал"]
 ];
 
-export default function AdminPage() {
+export default async function AdminPage() {
+  const token = (await cookies()).get(adminCookieName)?.value;
+  const admin = await readAdminSession(token);
+  if (!admin) redirect("/admin/login");
+
   return (
     <div className="admin-shell">
       <aside className="admin-sidebar">
         <h1 style={{ fontSize: 21, lineHeight: 1.2 }}>World Cup<br />USD Admin</h1>
-        <p className="muted">Super Admin</p>
+        <p className="muted">{admin.role}</p>
+        <p className="muted" style={{ fontSize: 12 }}>{admin.email}</p>
         <nav className="stack" style={{ marginTop: 20 }}>
           {modules.map((module, index) => (
             <a
